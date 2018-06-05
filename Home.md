@@ -1,5 +1,7 @@
 Welcome to the cuba-cli wiki!
 
+![](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/cuba-cli-preview.gif)
+
 [Quick Start](https://github.com/cuba-platform/cuba-cli/wiki/Quick-Start)
 
 [Launching CLI in IntelliJ IDEA](https://github.com/cuba-platform/cuba-cli/wiki/Launching-CLI-in-IntelliJ-IDEA)
