@@ -9,7 +9,7 @@ CUBA CLI is a tool for CUBA Platform projects scaffolding. CLI can work in two m
 ### 2. Creating a project
 
 1. Open a terminal and start CUBA CLI.
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/1_cuba-cli.png)
+![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/1_cuba-cli.png)
 2. Input command `create-app`. You can use tab auto-completion.
  ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/2_cuba-cli.png)
 3. CLI will ask you questions about the project. If a question implies default answer, you can press enter to accept it. You will be asked the following questions:
