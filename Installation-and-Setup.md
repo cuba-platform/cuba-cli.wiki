@@ -6,7 +6,7 @@ Download the archive with cuba-cli build for your operation system and follow th
 
 1. Unpack the `cuba-cli-1.0-SNAPSHOT-windows.zip` archive 
 
-2. Add the path to the `cuba-cli-1.0-SNAPSHOT/bin` folder to the `PATH` variable:
+2. Add the path to the `cuba-cli-1.0-SNAPSHOT` folder to the `PATH` variable:
 
  _System > Advanced System Settings > Advanced > Environment Variables > Path > Edit_
 
@@ -16,7 +16,7 @@ Download the archive with cuba-cli build for your operation system and follow th
 
 1. Unpack the `cuba-cli-1.0-SNAPSHOT-linux.tar.gz` archive
 
-2. Add the path to the `cuba-cli-1.0-SNAPSHOT/bin` folder to the `PATH` variable and to your `~/.profile` or `~/.bashrc` file:
+2. Add the path to the `cuba-cli-1.0-SNAPSHOT` folder to the `PATH` variable and to your `~/.profile` or `~/.bashrc` file:
 
  `export PATH=$PATH:/path/to/dir`
 
