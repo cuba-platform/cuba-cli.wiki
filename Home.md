@@ -2,7 +2,7 @@ Welcome to the cuba-cli wiki!
 
 ![](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/cuba-cli-preview.gif)
 
-[Installation and Setup](https://github.com/cuba-platform/cuba-cli/wiki/Installation-and-Setup)
+[Installation](https://github.com/cuba-platform/cuba-cli/wiki/Installation)
 
 [Quick Start](https://github.com/cuba-platform/cuba-cli/wiki/Quick-Start)
 
