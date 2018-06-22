@@ -1,4 +1,4 @@
-Sometimes some problems may appear during launching CLI in IntelliJ IDEA with resources resolving. So, we introduce this guide.
+In order to build and run cuba-cli from IDE use the following steps:
 
 1. Clone CUBA CLI project to your workspace.
 2. In Idea choose File -> Open, specify cloned project `build.gradle` file. Click `Open as Project`, `OK`.
