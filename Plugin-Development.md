@@ -55,12 +55,50 @@ To register your command, subscribe your plugin to ```InitPluginEvent```. The ev
 
 ### Artifact generation
 
+CUBA CLI has special mechanisms to generate code or another content with special templates. To use these mechanisms, it is preferable your command to implement ```com.haulmont.cuba.cli.commands.GeneratorCommand```.
+
+GeneratorCommand has special lifecycle.
+* Prompting `GeneratorCommand.prompting` is the first phase, at which user is asked with questions about ahead generated artifact.
+* After that, the command creates artifact model based on the prompting phase user answers and register it in the ```cliContext``` by name retrieved from `getModelName`.
+* At generation phase, the command gets all available models as `Map<String, Any>` and generates artifact.
+
+There is a sort of DSL to prompt user about artifact parameters. It is quite simple, has some question types, default values and validation. You can view an example in any CUBA CLI command GeneratorCommand.
+
+The generation is based on templates and models. Every model is often a simple POJO class that describes future generated artifact parameters. Models stored in cliContext, and every of them has own name. If command is launched in existing CUBA project, cliContext will be store `ProjectModel` by name `project`. `GeneratorCommand` registers newly created model in cliContext after prompting phase. You also can register additional models in your plugin on `BeforeCommandExecutionEvent`. Actually, as model is a class without any restrictions, you can register anything as model, for example, some class with helper functions.
+
+You can read about templates structure [here](https://github.com/cuba-platform/cuba-cli/wiki/Custom-templates#1-templates-basics), but there is one difference, that templates you use in the commands doesn't need to have template.xml descriptor. Variables are allowed in template directories names. Records like ```${varpath}``` will be substituted with corresponding variable from Velocity Context. Records like ```$[packageNameVariable]``` is used to automatically convert package names to directories names. Packages of all your models should be opened in order to Apache Velocity may access them through reflexion.
+
+To generate code or another content from template, use ```com.haulmont.cuba.cli.generation.TemplateProcessor```. If you implement GeneratorCommand class, you will have to implement `generate` method, that takes `bindings` parameter. This `bindings` parameter is a map when key is a model name and value is a corresponding model object. In most cases generation looks like
+```kotlin
+TemplateProcessor(templatePath, bindings) {
+    transformWhole()
+}
+```
+
+Besides `transformWhole` method, that processes every file in template directory as it is a Apache Velocity template, you can use methods `copy(from, to)`, `transform(from, to)` and `copyWhole`.
+
+### Dependency injection
+
+CUBA CLI uses [Kodein-DI](http://kodein.org/Kodein-DI/) as a dependency injection container. All default dependencies are available throw the `com.haulmont.cuba.cli.kodein` instance. But if you need to provide your own dependencies in your plugin, you can extend default kodein, and use it inside your plugin.
+```
+import com.haulmont.cuba.cli.kodein
+
+val localKodein = Kodein {
+ extend(kodein)
+ bind<Worker>() with singleton { Worker() }
+}
+
+...
+
+private val worker: Worker by localKodein.instance()
+```
+
 ## 1. Project creation
 
 First of all, lets create new project.
 
-1. Open IntelliJ IDEA, choose ```Create New Project```.
-2. Choose java 10 sdk, at ```Additional Libraries and Frameworks``` section check ```Java``` and ```Kotlin (Java)``` options. Press ```Next```, input Group id and Artifact name.
+1. Open IntelliJ IDEA, choose `Create New Project`.
+2. Choose java 10 sdk, at `Additional Libraries and Frameworks` section check ```Java``` and ```Kotlin (Java)``` options. Press ```Next```, input Group id and Artifact name.
 3. Open ```build.gradle``` and paste following code:
 
 ```groovy
