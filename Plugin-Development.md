@@ -91,7 +91,7 @@ private val worker: Worker by localKodein.instance()
 
 # Sample plugin tutorial
 
-Lets create simple CUBA CLI plugin that will be create master-detail CUBA screen.
+Lets create simple CUBA CLI plugin that will be open current project in IntelliJ IDEA. We will add command `idea` that will firstly create .ipr file by invoking `gradlew idea` and than communicate through TCP with CUBA idea plugin to open project. You can get all code [here](https://github.com/cuba-platform/cli-sample-plugin).
 
 First of all, lets create new project.
 
@@ -101,7 +101,7 @@ First of all, lets create new project.
 
 ```groovy
 buildscript {
-    ext.kotlin_version = '1.2.31'
+    ext.kotlin_version = '1.2.41'
 
     repositories {
         mavenCentral()
@@ -119,13 +119,14 @@ buildscript {
     }
 }
 
-group 'com.haulmont' // Specify your group id
+group 'com.haulmont' // Don't forget to specify your group id
 version '1.0-SNAPSHOT'
 
-def moduleName = "cli.plugin.tutorial" // you can change it to your module
+def moduleName = "cli.plugin.tutorial" // You can use your module name
 
-apply plugin: 'java-library'
 apply plugin: 'kotlin'
+apply plugin: 'maven'
+apply plugin: 'application'
 
 sourceCompatibility = 10
 targetCompatibility = 10
@@ -144,8 +145,8 @@ repositories {
 }
 
 dependencies {
-    api "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
-    api "com.haulmont.cuba.cli:cuba-cli:1.0-SNAPSHOT"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    implementation "com.haulmont.cuba.cli:cuba-cli:1.0-SNAPSHOT"
     testCompile group: 'junit', name: 'junit', version: '4.12'
 }
 
@@ -157,12 +158,16 @@ compileJava {
     inputs.property("moduleName", moduleName)
     doFirst {
         options.compilerArgs = [
-                '--module-path', classpath.asPath
+                '--module-path', classpath.asPath,
+                '--patch-module', "$moduleName=${compileKotlin.destinationDir}"
         ]
         classpath = files()
     }
 }
 
+/**
+ * The task allows us to quickly put plugin to special plugins directory.
+ */
 task installPlugin(dependsOn: jar, type: Copy) {
     inputs.files jar.outputs.files
 
@@ -192,13 +197,14 @@ module cli.plugin.tutorial {
     requires com.google.common;
     requires kodein.di.core.jvm;
     requires kodein.di.generic.jvm;
-
-    provides CliPlugin with com.haulmont.cli.tutorial.DemoPlugin;
-
+    requires practicalxml;
+    
     opens com.haulmont.cli.tutorial;
     exports com.haulmont.cli.tutorial;
-}
 
+    // This line very important, as it indicates that module provides its own implementation of CliPlugin and ServiceLoader could load it.
+    provides CliPlugin with com.haulmont.cli.tutorial.DemoPlugin;
+}
 ```
 
 In src/main/kotlin/ create package `com.haulmont.cli.tutorial`. In it create new kotlin class `DemoPlugin` and implement `com.haulmont.cuba.cli.CliPlugin`. This class will be our plugin entry point.
@@ -209,9 +215,73 @@ Lets add method that will register our plugin command.
 @Subscribe
 fun onInit(event: InitPluginEvent) {
     event.commandsRegistry {
-        command("stupid", StupidCommand())
+        command("idea", IdeaOpenCommand())
     }
 }
 ```
 
-You can get all code [here](https://github.com/cuba-platform/cli-sample-plugin).
+Our plugin doesn't have class `IdeaOpenCommand` so lets create it in the same package. As it will not generate any content from templates it is preferable to extend it from `AbstractCommand`. We can also add command description, so we could see it by invoking `help` command.
+
+```kotlin
+@Parameters(commandDescription = "Opens project in IntelliJ IDEA")
+class IdeaOpenCommand : AbstractCommand() {
+...
+}
+```
+
+First of all, there is no sense, if command invoking not in CUBA project directory. So add project existence precheck.
+
+```kotlin
+    override fun preExecute() = checkProjectExistence()
+```
+
+Insert the rest code, that generates .ipr file and opens project in IDEA.
+
+```kotlin
+    override fun run() {
+        // From context we can get project model, and than get it name
+        val model = context.getModel<ProjectModel>(ProjectModel.MODEL_NAME)
+        val iprFileName = model.name + ".ipr"
+
+        // This class helps to find project files, such as build.gradle, modules source, etc.
+        val projectStructure = ProjectStructure()
+
+        val hasIpr = projectStructure.path.resolve(iprFileName).let { Files.exists(it) }
+        if (!hasIpr) {
+            val currentDir = projectStructure.path.toAbsolutePath()
+            val createIprGradle = "${currentDir.resolve("gradlew")} idea"
+            // Exec gradle task
+            val process = Runtime.getRuntime().exec(createIprGradle, emptyArray(), currentDir.toFile())
+            process.waitFor()
+        }
+        
+        // CUBA IDEA plugin listens to this port
+        val url = URL("""http://localhost:48561/?project=${projectStructure.path.resolve(iprFileName).toAbsolutePath()}""")
+        sendRequest(url)
+    }
+
+    private fun sendRequest(url: URL) {
+        try {
+            val connection = url.openConnection()
+            connection.connect()
+            InputStreamReader(connection.getInputStream(), "UTF-8").use { reader ->
+                val response = CharStreams.toString(reader)
+                val firstLine = response.trim { it <= ' ' }.split("\\n".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()[0]
+                if (!firstLine.startsWith("OK")) {
+                    // fail method stops command execution and prints error
+                    fail("Unable to connect to the IDE. Check if the IDE is running and CUBA Plugin is installed.")
+                }
+            }
+        } catch (e: IOException) {
+            fail("Unable to connect to the IDE. Check if the IDE is running and CUBA Plugin is installed.")
+        }
+    }
+```
+
+In terminal execute `./gradlew installPlugin`. Now, cli will load your plugin on startup. Lets test it.
+1. Ensure, that CUBA CLI is [installed](https://github.com/cuba-platform/cuba-cli/wiki/Installation) in your system. 
+2. In terminal execute `cuba-cli`.
+3. Run `create-app`. Fill the parameters.
+4. Run `idea`. If you don't have IDEA launched on your PC, you will see error message. Launch it and repeat.
+
+### Plugin debug
