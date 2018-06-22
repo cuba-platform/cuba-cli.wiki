@@ -1,12 +1,8 @@
-CUBA CLI has some extension points, allowing you to create your own plugin with your commands.
-
-Lets create simple CUBA CLI plugin that will be 'do something very important'.
-
 ### Prerequirements
 
 JDK 10 installed on you computer.
 
-Gradle 4.7+
+Gradle 4.8.1
 
 Clone CUBA CLI sources and install it to you local m2 repository using `.gradlew install` command.
 
@@ -95,7 +91,7 @@ private val worker: Worker by localKodein.instance()
 
 # Sample plugin tutorial
 
-## 1. Project creation
+Lets create simple CUBA CLI plugin that will be create master-detail CUBA screen.
 
 First of all, lets create new project.
 
@@ -126,6 +122,8 @@ buildscript {
 group 'com.haulmont' // Specify your group id
 version '1.0-SNAPSHOT'
 
+def moduleName = "cli.plugin.tutorial" // you can change it to your module
+
 apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
@@ -155,7 +153,17 @@ dependencies {
     it.kotlinOptions.jvmTarget = '1.8'
 }
 
-task pluginInstall(dependsOn: jar, type: Copy) {
+compileJava {
+    inputs.property("moduleName", moduleName)
+    doFirst {
+        options.compilerArgs = [
+                '--module-path', classpath.asPath
+        ]
+        classpath = files()
+    }
+}
+
+task installPlugin(dependsOn: jar, type: Copy) {
     inputs.files jar.outputs.files
 
     jar.outputs.files.each {
@@ -168,4 +176,42 @@ task pluginInstall(dependsOn: jar, type: Copy) {
 
 Don't forget to specify your group id.
 
-## 2.
+Create src/main/java/module-info.java file with following content:
+
+```java
+import com.haulmont.cuba.cli.CliPlugin;
+
+module cli.plugin.tutorial {
+    requires java.base;
+    requires kotlin.stdlib;
+    requires kotlin.reflect;
+
+    requires jcommander;
+
+    requires com.haulmont.cuba.cli;
+    requires com.google.common;
+    requires kodein.di.core.jvm;
+    requires kodein.di.generic.jvm;
+
+    provides CliPlugin with com.haulmont.cli.tutorial.DemoPlugin;
+
+    opens com.haulmont.cli.tutorial;
+    exports com.haulmont.cli.tutorial;
+}
+
+```
+
+In src/main/kotlin/ create package `com.haulmont.cli.tutorial`. In it create new kotlin class `DemoPlugin` and implement `com.haulmont.cuba.cli.CliPlugin`. This class will be our plugin entry point.
+
+Lets add method that will register our plugin command.
+
+```kotlin
+@Subscribe
+fun onInit(event: InitPluginEvent) {
+    event.commandsRegistry {
+        command("stupid", StupidCommand())
+    }
+}
+```
+
+You can get all code [here](https://github.com/cuba-platform/cli-sample-plugin).
