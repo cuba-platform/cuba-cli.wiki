@@ -93,6 +93,8 @@ val localKodein = Kodein {
 private val worker: Worker by localKodein.instance()
 ```
 
+# Sample plugin tutorial
+
 ## 1. Project creation
 
 First of all, lets create new project.
