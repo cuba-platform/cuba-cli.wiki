@@ -1,10 +1,10 @@
-### Prerequirements
+### Prerequisites
 
 JDK 10 installed on you computer.
 
 Gradle 4.8.1
 
-Clone CUBA CLI sources and install it to you local m2 repository using `.gradlew install` command.
+Clone CUBA CLI sources and install it to you local m2 repository using `./gradlew install` command.
 
 # Plugin basics
 
@@ -15,11 +15,11 @@ The main extension point for CUBA CLI is ```com.haulmont.cuba.cli.CliPlugin``` i
 ### CLI lifecycle
 
 CLI may be started in two modes.
-* ```SHELL``` is an interactive mode, when cli takes user command, evaluate it and waiting for next command.
+* ```SHELL``` is an interactive mode, when CLI takes user command, evaluate it and waiting for next command.
 * ```SINGLE_COMMAND``` is mode, that runs only one command, that user specified in command line parameters.
 Plugin can get current mode from ```InitPluginEvent```.
 
-Lifecycle is served by Guava EventBus. After plugin loading it will be registered in event bus. To subscribe an event simply add void method with single parameter of the event type and mark the method with an annotation ```com.google.common.eventbus.Subscribe```.
+Life cycle is served by Guava EventBus. After plugin loading it will be registered in event bus. To subscribe an event simply add void method with single parameter of the event type and mark the method with an annotation ```com.google.common.eventbus.Subscribe```.
 Available events are:
 * ```com.haulmont.cuba.cli.event.InitPluginEvent```
 * ```com.haulmont.cuba.cli.event.BeforeCommandExecutionEvent```
@@ -96,7 +96,7 @@ Lets create simple CUBA CLI plugin that will be open current project in IntelliJ
 First of all, lets create new project.
 
 1. Open IntelliJ IDEA, choose `Create New Project`.
-2. Choose java 10 sdk, at `Additional Libraries and Frameworks` section check ```Java``` and ```Kotlin (Java)``` options. Press ```Next```, input Group id and Artifact name.
+2. Choose Java 10 SDK, at `Additional Libraries and Frameworks` section check ```Java``` and ```Kotlin (Java)``` options. Press ```Next```, input Group id and Artifact name.
 3. Open ```build.gradle``` and paste following code:
 
 ```groovy
