@@ -285,3 +285,14 @@ In terminal execute `./gradlew installPlugin`. Now, cli will load your plugin on
 4. Run `idea`. If you don't have IDEA launched on your PC, you will see error message. Launch it and repeat.
 
 ### Plugin debug
+
+Debug is very important part of development. There is short instruction how to debug your plugin.
+
+1. Open CUBA CLI installation directory.
+2. Make copy of `cuba-cli/cuba-cli.bat` and name it `cuba-cli-debug/cuba-cli-debug.bat`
+3. Open created file and replace `JLINK_VM_OPTIONS=` with `JLINK_VM_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005`.
+4. In the IntelliJ IDEA create new `Remote` run configuration on port 5005.
+5. Run `installPlugin` gradle task.
+6. In the terminal launch `cuba-cli-debug`. It will hang and wait for debugger.
+7. Start created `Remote` debug configuration in the IntelliJ IDEA.
+8. Now you can debug your plugin.
