@@ -1,6 +1,6 @@
 This section describes the process of creating an application using CUBA CLI.
 
-Make sure that the necessary software is already installed and set up on your computer, see [Installation and Setup](Installation-and-Setup).
+Make sure that the necessary software is already installed and set up on your computer, see [Installation](Installation).
 
 ### 1. CUBA CLI basics
 
