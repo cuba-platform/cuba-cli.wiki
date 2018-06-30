@@ -1,3 +1,5 @@
+We use IntelliJ Idea IDE for development. Just import the project as Gradle project.
+
 In order to build and run cuba-cli from IDE use the following steps:
 
 1. Clone CUBA CLI project to your workspace.
