@@ -4,7 +4,16 @@ JDK 10 installed on you computer.
 
 Gradle 4.8.1
 
-Clone CUBA CLI sources and install it to you local m2 repository using `./gradlew install` command.
+Clone CUBA CLI sources and install it to you local m2 repository using `./gradlew install` command. 
+
+You can also use binaries from https://bintray.com/cuba-platform/main/cuba-cli-dev Add to your build.gradle:
+```
+repositories { 
+  maven {
+    url "https://dl.bintray.com/cuba-platform/main" 
+  } 
+}
+```
 
 # Plugin basics
 
