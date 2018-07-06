@@ -10,42 +10,42 @@ CUBA CLI is a tool for CUBA Platform projects scaffolding. CLI can work in two m
 
 1. Open a terminal and start CUBA CLI.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/1_cuba-cli.png)
+ ![Start CUBA CLI](./screenshots/1_cuba-cli.png)
 
 2. Input command `create-app`. You can use tab auto-completion.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/2_cuba-cli.png)
+ ![Start CUBA CLI](./2_cuba-cli.png)
 
 3. CLI will ask you questions about the project. If a question implies default answer, you can press enter to accept it. You will be asked the following questions:
 * **Project name** – the project name. For sample projects CLI generates random names that can be selected by default.
 * **Project namespace** – the namespace which will be used as a prefix for entity names and database tables. The namespace can consist of Latin letters only and should be as short as possible.
-* **Platform version** – the platform version used in the project. The platform artifacts will be automatically downloaded from the repository on project build. Choose `6.9.0`.
+* **Platform version** – the platform version used in the project. The platform artifacts will be automatically downloaded from the repository on project build. Choose `6.9.2`.
 * **Root package** – the root package of Java classes.
 * **Database** – the SQL database to use. Choose `HSQLDB`.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/3_create-app.png)
+ ![Start CUBA CLI](./3_create-app.png)
 
 4. The empty project will be created in a new folder in the current directory.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/4_create-app.png)
+ ![Start CUBA CLI](./4_create-app.png)
 
 5. Close CLI or open new terminal window and navigate to . Run `./gradlew assemble`
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/5_gradlew-assemble.png)
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/6_gradlew-assemble.png)
+ ![Start CUBA CLI](./5_gradlew-assemble.png)
+ ![Start CUBA CLI](./6_gradlew-assemble.png)
 
 6. Run `./gradlew startDb` to start the local HyperSQL server.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/7_gradlew-startDb.png)
+ ![Start CUBA CLI](./7_gradlew-startDb.png)
 
 7. Run `./gradlew createDb` to create a database.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/8_gradlew-createDb.png)
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/9_gradlew-createDb.png)
+ ![Start CUBA CLI](./8_gradlew-createDb.png)
+ ![Start CUBA CLI](./9_gradlew-createDb.png)
 
 8. Run `./gradlew setupTomcat deploy start`.
 
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/10_gradlew-start.png)
+ ![Start CUBA CLI](./10_gradlew-start.png)
 
 9. In your browser go to http://localhost:8080/app
 
@@ -66,7 +66,7 @@ The username and password are admin / admin.
 * **Entity name** – entity class name. Enter `Customer`.
 * **Package name** – entity class package name. Accept default.
 * **Entity type** – entity may be Persistent, Persistent embedded or Not Persistent. Choose Persistent to make the entity able to be saved in the database.
- ![Start CUBA CLI](https://github.com/oshiryaeva/cuba-cli-screenshots/blob/master/screenshots/11_cuba-cli_entity.png)
+ ![Start CUBA CLI](./11_cuba-cli_entity.png)
 
 5. Let's add some fields. Open the created class in your IDE.
 Add the following field and methods:
@@ -84,7 +84,7 @@ public String getName() {
 }
 ```
 
-6. Now let's add the new column to the SQL update script.
+6. Now let's add the new column to the SQL create and update script.
 Open the generated `{yymmdd}-createCustomer.sql` update script in the `modules/core/db/update/hsql/{yy}/` folder and add the `NAME` column to it:
 
 ```sql
@@ -106,6 +106,27 @@ create table DEMO_CUSTOMER (
 -- end SALES_CUSTOMER
 ```
 
-You can read more about create and update scripts on [official documentation](https://doc.cuba-platform.com/manual-6.9/db_scripts.html).
+Add the new column to the generated `10.created-db.sql` create script, too.
+
+You can read more about create and update scripts on [official documentation](https://doc.cuba-platform.com/manual-latest/db_scripts.html).
 
 7. Run `./gradlew updateDb` to create the table for the `Customer` entity.
+
+### 5. Creating standard screens
+
+1. In the terminal navigate to project directory.
+2. Start CUBA CLI.
+3. Enter `screen browse` to create the [Browse screen](https://doc.cuba-platform.com/manual-latest/screen_lookup.html). You will be asked the following questions:
+* **Choose entity** – select `Customer`.
+* **Package name** – the screens package name. Accept default.
+* **Screen id** - the identifier of the screen in [web-screens.xml](https://doc.cuba-platform.com/manual-latest/screens.xml.html) file. Accept default.
+* **Descriptor name** - the name of the [XML-descriptor](https://doc.cuba-platform.com/manual-latest/screen_xml.html) file. Accept default.
+* **Controller name** - the name of the [screen controller](https://doc.cuba-platform.com/manual-latest/screen_controller.html) file. Accept default.
+
+ ![Create entity browser](./13_screen-browse.png)
+ 
+ 4. Enter `screen edit` and repeat the steps above tp create the [Edit screen](https://doc.cuba-platform.com/manual-latest/screen_edit.html) for the `Customer` entity.
+ 
+  ![Create entity editor](./14_screen-edit.png)
+  
+The created standard screens have been created in the **web** module package.
