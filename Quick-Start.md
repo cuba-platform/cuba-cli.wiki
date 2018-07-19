@@ -29,7 +29,7 @@ CUBA CLI is a tool for CUBA Platform projects scaffolding. CLI can work in two m
 
  ![Start CUBA CLI](./screenshots/4_create-app.png)
 
-5. Close CLI or open new terminal window and navigate to . Run `./gradlew assemble`
+5. Close CLI or open new terminal window and navigate to the project folder. Run `./gradlew assemble`
 
  ![Start CUBA CLI](./screenshots/5_gradlew-assemble.png)
  ![Start CUBA CLI](./screenshots/6_gradlew-assemble.png)
