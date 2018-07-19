@@ -125,7 +125,7 @@ You can read more about create and update scripts on [official documentation](ht
 
  ![Create entity browser](./screenshots/13_screen-browse.png)
  
- 4. Enter `screen edit` and repeat the steps above tp create the [Edit screen](https://doc.cuba-platform.com/manual-latest/screen_edit.html) for the `Customer` entity.
+ 4. Enter `screen edit` and repeat the steps above to create the [Edit screen](https://doc.cuba-platform.com/manual-latest/screen_edit.html) for the `Customer` entity.
  
   ![Create entity editor](./screenshots/14_screen-edit.png)
   
