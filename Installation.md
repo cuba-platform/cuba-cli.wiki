@@ -22,12 +22,12 @@ cd ~/cuba-cli-1.0.0
 
 2. Create local ~/.haulmont/bin folder if not exists
 ```
-> mkdir -p ~/.haulmont/bin
+mkdir -p ~/.haulmont/bin
 ```
 
 4. Add the path to the `~/.haulmont/bin/` folder to the `PATH` variable and to your `~/.bashrc` file:
 ```
-> nano ~/.bashrc
+nano ~/.bashrc
 ```
 Add to the end of file:
 ```
@@ -36,12 +36,12 @@ PATH="$PATH:/home/$USER/.haulmont/bin/"
 
 In order to update automatically the path for the remainder of the session, run:
 ```
-> source ~/.bashrc
+source ~/.bashrc
 ```
 
 5. Add symlink to the cuba-cli
 ```
-> ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
+ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
 ```
 
 6. Open a terminal and run the `cuba-cli` command to start cuba-cli
