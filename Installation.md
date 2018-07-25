@@ -14,21 +14,39 @@ Download the archive with cuba-cli build for your operation system and follow th
 
 ### Linux
 
-1. Unpack the `cuba-cli-1.0-SNAPSHOT-linux.tar.gz` archive
+1. Unpack the `cuba-cli-1.0.0-linux.tar.gz` archive
+```
+tar -xf cuba-cli-1.0.0-linux.tar.gz -C ~/
+cd ~/cuba-cli-1.0.0
+```
 
-2. Add the path to the `cuba-cli-1.0-SNAPSHOT` folder to the `PATH` variable and to your `~/.profile` or `~/.bashrc` file:
+2. Create local ~/.haulmont/bin folder if not exists
+```
+> mkdir -p ~/.haulmont/bin
+```
 
- `export PATH=$PATH:/path/to/dir`
+4. Add the path to the `~/.haulmont/bin/` folder to the `PATH` variable and to your `~/.bashrc` file:
+```
+> nano ~/.bashrc
+```
+Add to the end of file:
+```
+PATH="$PATH:/home/$USER/.haulmont/bin/"
+```
 
- In order to update automatically the path for the remainder of the session, run:
+In order to update automatically the path for the remainder of the session, run:
+```
+> source ~/.bashrc
+```
 
- `source ~/.profile `
+5. Add symlink to the cuba-cli
+```
+> ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
+```
 
- or
+6. Open a terminal and run the `cuba-cli` command to start cuba-cli
 
- `source ~/.bashrc`
-
-3. Open a terminal and run the `cuba-cli` command to start cuba-cli
+Now you can use `cuba-cli` from any directory.
 
 ### macOS
 
