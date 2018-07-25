@@ -4,13 +4,9 @@ Download the archive with cuba-cli build for your operation system and follow th
 
 ### Windows
 
-1. Unpack the `cuba-cli-1.0-SNAPSHOT-windows.zip` archive 
+1. Use .exe installer. It will automatically register `cuba-cli` in PATH environment variable.
+2. Run `cuba-cli` command in terminal.
 
-2. Add the path to the `cuba-cli-1.0-SNAPSHOT` folder to the `PATH` variable:
-
- _System > Advanced System Settings > Advanced > Environment Variables > Path > Edit_
-
-3. Open a terminal and run the `cuba-cli` command to start cuba-cli
 
 ### Linux
 
