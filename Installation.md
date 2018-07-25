@@ -50,10 +50,8 @@ Now you can use `cuba-cli` from any directory.
 
 ### macOS
 
-1. Unpack the `cuba-cli-1.0-SNAPSHOT-macos.zip` archive
+Install the CUBA CLI via Homebrew:
 
-2. Add the path to the `cuba-cli-1.0-SNAPSHOT` folder to the `PATH` variable and to your `~/.bash_profile` file:
-
-`export PATH=$PATH:/path/to/dir`
-
-3. Reopen a terminal to apply the changes and run the `cuba-cli` command to start cuba-cli
+```
+$ brew install cuba-platform/tools/cuba-cli
+```
