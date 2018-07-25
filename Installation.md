@@ -5,8 +5,7 @@ Download the archive with cuba-cli build for your operation system and follow th
 ### Windows
 
 1. Use .exe installer. It will automatically register `cuba-cli` in PATH environment variable.
-2. Run `cuba-cli` command in terminal.
-
+2. Open a terminal and run the cuba-cli command to start cuba-cli.
 
 ### Linux
 
@@ -40,14 +39,14 @@ source ~/.bashrc
 ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
 ```
 
-6. Open a terminal and run the `cuba-cli` command to start cuba-cli
+6. Run the `cuba-cli` command to start cuba-cli.
 
 Now you can use `cuba-cli` from any directory.
 
 ### macOS
 
-Install the CUBA CLI via Homebrew:
-
-```
-$ brew install cuba-platform/tools/cuba-cli
-```
+1. Install the CUBA CLI via Homebrew:
+    ```
+    $ brew install cuba-platform/tools/cuba-cli
+    ```
+2. Run the cuba-cli command to start cuba-cli
