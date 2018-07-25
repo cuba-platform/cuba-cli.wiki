@@ -4,8 +4,8 @@ Download the archive with cuba-cli build for your operating system and follow th
 
 ### Windows
 
-1. Use .exe installer. It will automatically register `cuba-cli` in PATH environment variable.
-2. Open a terminal and run the cuba-cli command to start cuba-cli.
+1. Use EXE installer. It will automatically register `cuba-cli` in the PATH environment variable.
+2. Open a terminal and run the `cuba-cli` command to start cuba-cli.
 
 ### Linux
 
@@ -15,7 +15,7 @@ tar -xf cuba-cli-1.0.0-linux.tar.gz -C ~/
 cd ~/cuba-cli-1.0.0
 ```
 
-2. Create local ~/.haulmont/bin folder if not exists
+2. Create local `~/.haulmont/bin` folder if not exists
 ```
 mkdir -p ~/.haulmont/bin
 ```
@@ -29,12 +29,12 @@ Add to the end of file:
 PATH="$PATH:/home/$USER/.haulmont/bin/"
 ```
 
-In order to update automatically the path for the remainder of the session, run:
+In order to update the path variable for the current session, run:
 ```
 source ~/.bashrc
 ```
 
-5. Add symlink to the cuba-cli
+5. Add symlink to `cuba-cli`
 ```
 ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
 ```
@@ -49,4 +49,4 @@ Now you can use `cuba-cli` from any directory.
     ```
     $ brew install cuba-platform/tools/cuba-cli
     ```
-2. Run the cuba-cli command to start cuba-cli
+2. Run the `cuba-cli` command to start cuba-cli
