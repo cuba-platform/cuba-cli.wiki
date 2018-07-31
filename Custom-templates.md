@@ -58,7 +58,7 @@ Let's create our own template, that will be create CUBA main window with side pa
 Inside `~/.haulmont/cli/templates` directory create `main-window` directory.
 Then, in that directory create a file `template.xml`. Fill it with `template.xml` example from section 2.
 
-Now lets create sub directories `modules/web/src/$[mainWindow.packageName]`. Pay attention on `$[mainWindow.packageName]`. The construction expects that specified variable (mainWindow.packageName) is a java package, and will substitute it with corresponding directories hierarchy (com.company.project -> com/company/project).
+Now lets create sub directories `modules/web/src/$[mainWindow.packageName]`. Pay attention on `$[mainWindow.packageName]`. The construction expects that specified variable (mainWindow.packageName) is a java package and will substitute it with corresponding directories hierarchy (com.company.project -> com/company/project).
 
 Than, inside it, create following files.
 
