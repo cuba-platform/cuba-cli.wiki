@@ -30,17 +30,12 @@ Basically, template.xml has following structure:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <template xmlns="http://schemas.haulmont.com/cuba/cli/template.xsd"
-          name="entity">
+          name="mainWindow">
     <questions>
         <!-- Questions block. All answers will be stored to the CliContext
-            and will be available to Apache Velocity by ${modelName.questionName}.-->
-        <plain name="name" caption="Entity Name"/>
+            and will be available to Apache Velocity by ${name.questionName}.-->
         <plain name="packageName" caption="Package Name"/>
-        <options name="entityType" caption="Entity type">
-            <option>Persistent</option>
-            <option>Persistent embedded</option>
-            <option>Not persistent</option>
-        </options>
+        <plain name="welcomeMessage" caption="Welcome message"/>
     </questions>
     <operations>
         <!-- Template processing block. Operations may be of two types: transform and copy.
@@ -59,10 +54,124 @@ Basically, template.xml has following structure:
 
 ### 3. Template example
 
-Let's create our own template.
-For brevity, simply copy the file structure and the content of `cuba-cli/src/main/resources/com/haulmont/cuba/cli/cubaplugin/templates/entity` to directory `~/.haulmont/cli/templates/entity`.
+Let's create our own template, that will be create CUBA main window with side panel.
+Inside `~/.haulmont/cli/templates` directory create `main-window` directory.
 Then, in that directory create a file `template.xml`. Fill it with `template.xml` example from section 2.
+
+Now lets create sub directories `modules/web/src/$[mainWindow.packageName]`.
+
+Than, inside it, create following files.
+
+ext-mainwindow.xml
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://schemas.haulmont.com/cuba/window.xsd"
+        caption="mainMsg://application.caption"
+        class="${mainWindow.packageName}.ExtAppMainWindow"
+        messagesPack="${mainWindow.packageName}"
+        xmlns:main="http://schemas.haulmont.com/cuba/mainwindow.xsd">
+    <layout>
+        <hbox id="horizontalWrap"
+              expand="workArea"
+              height="100%"
+              stylename="c-sidemenu-layout"
+              width="100%">
+            <vbox id="sideMenuPanel"
+                  expand="sideMenu"
+                  height="100%"
+                  margin="false,false,true,false"
+                  spacing="true"
+                  stylename="c-sidemenu-panel"
+                  width="250px">
+                <hbox id="appTitleBox"
+                      spacing="true"
+                      stylename="c-sidemenu-title"
+                      width="100%">
+                    <label id="appTitleLabel"
+                           align="MIDDLE_CENTER"
+                           value="mainMsg://application.logoLabel"/>
+                </hbox>
+                <embedded id="logoImage"
+                          align="MIDDLE_CENTER"
+                          stylename="c-app-icon"
+                          type="IMAGE"/>
+                <hbox id="userInfoBox"
+                      align="MIDDLE_CENTER"
+                      expand="userIndicator"
+                      margin="true"
+                      spacing="true"
+                      width="100%">
+                    <main:userIndicator id="userIndicator"
+                                        align="MIDDLE_CENTER"/>
+                    <main:newWindowButton id="newWindowButton"
+                                          description="mainMsg://newWindowBtnDescription"
+                                          icon="app/images/new-window.png"/>
+                    <main:logoutButton id="logoutButton"
+                                       description="mainMsg://logoutBtnDescription"
+                                       icon="app/images/exit.png"/>
+                </hbox>
+                <main:timeZoneIndicator id="timeZoneIndicator"
+                                        align="MIDDLE_CENTER"/>
+                <main:sideMenu id="sideMenu"
+                               width="100%"/>
+                <main:ftsField id="ftsField"
+                               width="100%"/>
+            </vbox>
+            <main:workArea id="workArea"
+                           height="100%">
+                <main:initialLayout margin="true"
+                                    spacing="true">
+                    <label id="welcomeLabel"
+                           align="MIDDLE_CENTER"
+                           stylename="c-welcome-text"
+                           value="msg://welcomeMessage"/>
+                </main:initialLayout>
+            </main:workArea>
+        </hbox>
+    </layout>
+</window>
+```
+
+ExtAppMainWindow.java
+```java
+package ${mainWindow.packageName};
+
+import com.haulmont.cuba.gui.components.AbstractMainWindow;
+import com.haulmont.cuba.gui.components.Embedded;
+import com.haulmont.cuba.gui.components.mainwindow.FtsField;
+import com.haulmont.cuba.gui.components.mainwindow.SideMenu;
+
+import javax.inject.Inject;
+import java.util.Map;
+
+public class ExtAppMainWindow extends AbstractMainWindow {
+    @Inject
+    private FtsField ftsField;
+
+    @Inject
+    private Embedded logoImage;
+
+    @Inject
+    private SideMenu sideMenu;
+
+    @Override
+    public void init(Map<String, Object> params) {
+        super.init(params);
+
+        sideMenu.requestFocus();
+
+        initLayoutAnalyzerContextMenu(logoImage);
+        initLogoImage(logoImage);
+        initFtsField(ftsField);
+    }
+}
+```
+
+messages.properties
+```properties
+welcomeMessage = ${mainWindow.welcomeMessage}
+```
 
 In terminal, go to your CUBA Platform project. Launch CLI.
 
-To generate an artifact with your template, use command `custom-template teplateName`. For our case, the `templateName` will be `entity`.
+To generate an artifact with your template, use command `custom-template teplateName`. For our case, the `templateName` will be `main-window`.
