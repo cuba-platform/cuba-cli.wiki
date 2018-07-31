@@ -30,7 +30,7 @@ Basically, template.xml has following structure:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <template xmlns="http://schemas.haulmont.com/cuba/cli/template.xsd"
-          modelName="entity">
+          name="entity">
     <questions>
         <!-- Questions block. All answers will be stored to the CliContext
             and will be available to Apache Velocity by ${modelName.questionName}.-->
@@ -65,4 +65,4 @@ Then, in that directory create a file `template.xml`. Fill it with `template.xml
 
 In terminal, go to your CUBA Platform project. Launch CLI.
 
-To generate an artifact with your template, use command `template teplateName`. For our case, the `templateName` will be `entity`.
+To generate an artifact with your template, use command `custom-template teplateName`. For our case, the `templateName` will be `entity`.
