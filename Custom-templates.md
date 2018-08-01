@@ -49,6 +49,24 @@ Basically, template.xml has following structure:
              engine and may be accidentally corrupted by it.-->
         <transform src="modules"/>
     </operations>
+    <register>
+        <!-- This says CUBA CLI to register screen at web-screens.xml. All values from id, package and descriptor tags will be processed by Apache Velocity. -->
+        <screen>
+            <id>mainWindow</id>
+            <package><![CDATA[${mainWindow.packageName}]]></package>
+            <descriptor>ext-mainwindow</descriptor>
+        </screen>
+        <!-- You can also register CUBA services and entities
+        <service>
+            <name>yourapp_UserfullService</name>
+            <package>${mainWindow.packageName}</package>
+            <interface>UsefullService</interface>
+        </service>
+        <entity>
+           <class><![CDATA[${mainWindow.packageName}.Customer]]></class>
+           <persistent>false</persistent>
+        </entity> -->
+    </register>
 </template>
 ```
 
