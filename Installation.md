@@ -9,10 +9,10 @@ Download the archive with cuba-cli build for your operating system and follow th
 
 ### Linux
 
-1. Unpack the `cuba-cli-1.0.0-linux.tar.gz` archive
+1. Unpack the `cuba-cli-1.0.0-linux.zip` archive
 ```
-tar -xf cuba-cli-1.0.0-linux.tar.gz -C ~/
-cd ~/cuba-cli-1.0.0
+unzip cuba-cli-1.0.1-linux.zip
+mv ./cuba-cli-1.0.1 ~/cuba-cli-1.0.1
 ```
 
 2. Create local `~/.haulmont/bin` folder if not exists
@@ -36,7 +36,7 @@ source ~/.bashrc
 
 5. Add symlink to `cuba-cli`
 ```
-ln -sf ~/cuba-cli-1.0.0/cuba-cli ~/.haulmont/bin/cuba-cli
+ln -sf ~/cuba-cli-1.0.1/bin/cuba-cli ~/.haulmont/bin/cuba-cli
 ```
 
 6. Run the `cuba-cli` command to start cuba-cli.
