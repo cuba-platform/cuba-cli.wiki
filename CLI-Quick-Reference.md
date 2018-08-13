@@ -19,11 +19,10 @@
 * `config` - scaffolds a stub for a CUBA [configuration interface](https://doc.cuba-platform.com/manual-latest/config_interfaces.html) in the specified module with the specified source type (System, DB or App). 
 ### User Interface
 * `screen` - scaffolds a GUI [screen](https://doc.cuba-platform.com/manual-latest/screens.html). The command supports creating:
-
-- a new [empty screen](https://doc.cuba-platform.com/manual-latest/screen_simple.html),
-- extending an already existing one,
-- a [browser](https://doc.cuba-platform.com/manual-latest/screen_lookup.html) - a screen with a list of entities, CRUD actions over them and a filter,
-- an [editor](https://doc.cuba-platform.com/manual-latest/screen_edit.html) - a screen for creating or editing a single entity.
+    * a new [empty screen](https://doc.cuba-platform.com/manual-latest/screen_simple.html),
+    * extending an already existing one,
+    * a [browser](https://doc.cuba-platform.com/manual-latest/screen_lookup.html) - a screen with a list of entities, CRUD actions over them and a filter,
+    * an [editor](https://doc.cuba-platform.com/manual-latest/screen_edit.html) - a screen for creating or editing a single entity.
     The command scaffolds XML screen [descriptor](https://doc.cuba-platform.com/manual-latest/screen_xml.html) and its Java [controller](https://doc.cuba-platform.com/manual-latest/screen_controller.html) with its localization message pack. Optionally, it can also add a screen to the [main menu](https://doc.cuba-platform.com/manual-latest/gui_AppMenu.html).
 ### Misc
 * `app-component` - turns your CUBA application to be embeddable (pluggable) into another CUBA application. This command generates the [app-component.xml](https://doc.cuba-platform.com/manual-latest/app-component.xml.html) file that defines the dependencies on other components, describes the existing application modules, generated artifacts and exposed application properties. While running the command it will prompt to change your current [module prefix](https://doc.cuba-platform.com/manual-latest/app_components_dev.html) to a unique one in order to avoid conflicts. If you change the prefix it will also adjust `settings.gradle` and `build.gradle` files.
