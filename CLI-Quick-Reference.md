@@ -14,8 +14,8 @@
 * `enumeration` - generates an [Enum](https://doc.cuba-platform.com/manual-latest/enum_attributes.html) implementing the `EnumClass` interface, its fields with localization messages and a useful `fromId()` method.
 ## Business Logic
 * `entity-listener` - scaffolds a Spring component implementing [Entity Listeners](https://doc.cuba-platform.com/manual-latest/entity_listeners.html) interfaces and declares it in the corresponding `Entity` class. Such listeners are hooked when an entity changes its state.
-* `service` - scaffolds an [interface](https://doc.cuba-platform.com/manual-latest/services.html) in the **global** module and its implementation in **core**. To be usable from the **web** module it gets registered in the `WebRemoteProxyBeanCreator` bean definition in `web-spring.xml`.
-* `bean` - simply generates a Spring [component](https://doc.cuba-platform.com/manual-latest/managed_beans.html) and saves your time on typing around 150 chars :).
+* `service` - scaffolds a [service interface](https://doc.cuba-platform.com/manual-latest/services.html) in the **global** module and its implementation in **core**. To be usable from the **web** module it gets registered in the `WebRemoteProxyBeanCreator` bean definition in `web-spring.xml`.
+* `bean` - simply generates a Spring [component](https://doc.cuba-platform.com/manual-latest/managed_beans.html).
 * `config` - scaffolds a stub for a CUBA [configuration interface](https://doc.cuba-platform.com/manual-latest/config_interfaces.html) in the specified module with the specified source type (System, DB or App). 
 ## User Interface
 * `screen` - scaffolds a GUI [screen](https://doc.cuba-platform.com/manual-latest/screens.html). The command supports creating:
