@@ -6,6 +6,8 @@ Welcome to the cuba-cli wiki!
 
 [Quick Start](https://github.com/cuba-platform/cuba-cli/wiki/Quick-Start)
 
+[CLI Quick Reference](https://github.com/cuba-platform/cuba-cli/wiki/CLI-Quick-Reference)
+
 ## For contributors
 
 [How to build and develop CLI in IntelliJ IDEA](https://github.com/cuba-platform/cuba-cli/wiki/How-to-build-and-develop-CLI-in-IntelliJ-IDEA)
