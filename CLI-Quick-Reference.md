@@ -4,7 +4,12 @@
 * `cd` - changes the current directory, if specified. Otherwise, prints the current one,
 * `exit` - exits CUBA CLI.
 ### Project Setup and Global Settings
-* `create-app` - guides through the required steps to create a new CUBA project: `project name`, `namespace`, `root package`, `platform version` and a `database` used in the project. 
+* `create-app` - guides through the required steps to create a new CUBA project:
+    * `project name`,
+    * `namespace`,
+    * `root package`,
+    * `platform version`
+    * and a `database` used in the project. 
  The project will contain **global** (accessible from both core and web modules), **core** (server side layer for business logic) and **web** (server side layer for screen controllers and other GUI logic) modules.
 * `polymer` - adds a [new client](https://doc.cuba-platform.com/manual-latest/polymer_ui.html) to the application, based on the Polymer library developed by Google. It modifies `settings.gradle` and [build.gradle](https://doc.cuba-platform.com/manual-latest/build.gradle.html) by adding the configuration and tasks for the new module. It also creates files of required image resources and generates login, menu, and other useful web-components for your Polymer front-end application.
 * `theme` - generates a [theme](https://doc.cuba-platform.com/manual-latest/web_theme.html) extension, i.e., a special structure of folders under the `modules/web` directory, a few images to brand the application (login icon, menu icon and favicon) and a few SCSS files, where you can modify the default scheme. It also adds the `webThemesModule` module and its configuration to the `settings.gradle` and `build.gradle` files. Finally, this command adds the `deployThemes` gradle task to be able to see changes without server restart.
