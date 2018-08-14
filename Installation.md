@@ -2,6 +2,8 @@ This section describes how to install and run cuba-cli.
 
 Download the archive with cuba-cli build for your operating system and follow the instructions below.
 
+See all downloads: https://bintray.com/cuba-platform/tools/cuba-cli
+
 ### Windows
 
 1. Use EXE installer. It will automatically register `cuba-cli` in the PATH environment variable.
