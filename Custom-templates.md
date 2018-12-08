@@ -192,4 +192,4 @@ welcomeMessage = ${mainWindow.welcomeMessage}
 
 In terminal, go to your CUBA Platform project. Launch CLI.
 
-To generate an artifact with your template, use command `custom-template templateName`. For our case, the `templateName` will be `main-window`.
+To generate an artifact with your template, use command `use-template templateName`. For our case, the `templateName` will be `main-window`.
