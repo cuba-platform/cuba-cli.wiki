@@ -2,7 +2,7 @@ This section describes how to install and run cuba-cli.
 
 Download the archive with cuba-cli build for your operating system and follow the instructions below.
 
-See all downloads: https://www.cuba-platform.com/tools/
+See all downloads: https://www.cuba-platform.com/download/previous-cli/
 
 ### Windows
 
