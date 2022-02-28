@@ -10,7 +10,7 @@ You can also use binaries from https://bintray.com/cuba-platform/main/cuba-cli-d
 ```
 repositories { 
   maven {
-    url "https://dl.bintray.com/cuba-platform/main" 
+    url "https://repo.cuba-platform.com/content/groups/work" 
   } 
 }
 ```
