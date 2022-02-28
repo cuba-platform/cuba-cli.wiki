@@ -6,7 +6,8 @@ Gradle 4.8.1
 
 Clone CUBA CLI sources and install it to you local m2 repository using `./gradlew install` command. 
 
-You can also use binaries from https://bintray.com/cuba-platform/main/cuba-cli-dev Add to your build.gradle:
+You can also use CUBA CLI binaries from the repository https://repo.cuba-platform.com/content/groups/work. 
+Add to your `build.gradle`:
 ```
 repositories { 
   maven {
